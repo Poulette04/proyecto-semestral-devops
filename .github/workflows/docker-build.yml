@@ -1,0 +1,27 @@
+name: Docker Build
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - name: Descargar repositorio
+      uses: actions/checkout@v4
+
+    - name: Configurar Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: Construir Frontend
+      run: docker build -t frontend ./front_despacho
+
+    - name: Construir Ventas
+      run: docker build -t ventas ./back-Ventas_SpringBoot/Springboot-API-REST
+
+    - name: Construir Despachos
+      run: docker build -t despachos ./back-Despachos_SpringBoot/Springboot-API-REST-DESPACHO
